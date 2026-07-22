@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Muhamad Ibrahim | TKJ Specialist</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome CDN untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        /* Gradient Text Custom */
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Glassmorphism Effect */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.2);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-card border-b border-slate-800/80 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-wider gradient-text">IBRAHIM<span class="text-sky-400">.</span></a>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold text-slate-300">
+                <a href="#about" class="hover:text-sky-400 transition">Tentang</a>
+                <a href="#skills" class="hover:text-sky-400 transition">Keahlian</a>
+                <a href="#contact" class="hover:text-sky-400 transition">Kontak</a>
+            </div>
+            <a href="#contact" class="bg-gradient-to-r from-sky-500 to-indigo-600 text-white px-5 py-2 rounded-full font-semibold text-sm hover:shadow-lg hover:shadow-sky-500/30 transition duration-300 transform hover:-translate-y-0.5">
+                Hubungi Saya
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-24 pb-12 px-6 relative overflow-hidden">
+        <!-- Background Glow Overlay -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-4xl mx-auto text-center z-10" data-aos="fade-up" data-aos-duration="1000">
+            
+            <!-- FITUR UPLOAD FOTO PROFIL -->
+            <div class="relative w-36 h-36 mx-auto mb-6 group cursor-pointer" onclick="document.getElementById('imageInput').click()">
+                <!-- Foto Profil -->
+                <img id="profileImage" src="C:\Users\LAB2PC2\Downloads\mibrahim\mibrahim.jpg" alt="Foto Profil Muhamad Ibrahim" class="w-36 h-36 rounded-full object-cover border-4 border-sky-400/50 shadow-2xl transition duration-300 group-hover:brightness-75">
+                
+                <!-- Overlay Hover Icon Kamera -->
+                <div class="absolute inset-0 rounded-full flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300">
+                    <i class="fa-solid fa-camera text-white text-2xl"></i>
+                </div>
+
+                <!-- Badge Keterangan Ubah Foto -->
+                <span class="absolute bottom-0 right-0 bg-sky-500 text-white text-xs px-2.5 py-1 rounded-full border-2 border-slate-900 shadow">
+                    Ganti Foto
+                </span>
+            </div>
+
+            <!-- Input File Tersembunyi -->
+            <input type="file" id="imageInput" accept="image/*" class="hidden" onchange="uploadImage(event)">
+
+            <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 inline-block mb-4">
+                <i class="fa-solid fa-code-branch mr-2"></i>Teknik Komputer & Jaringan
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Halo, Saya <span class="gradient-text">Muhamad Ibrahim</span>
+            </h1>
+            <p class="text-slate-400 text-base md:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                Siswa/Lulusan Jurusan Teknik Komputer dan Jaringan (TKJ) yang berfokus pada infrastruktur jaringan, konfigurasi perangkat, dan perakitan hardware PC secara efisien & profesional.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#skills" class="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-sky-500/25 transition duration-300">
+                    Lihat Keahlian <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#contact" class="glass-card hover:bg-slate-800 text-slate-200 font-semibold px-6 py-3 rounded-xl transition duration-300">
+                    Kontak Sosial
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-3">Keahlian Utama</h2>
+                <p class="text-slate-400 text-sm md:text-base">Spesialisasi teknis yang saya kuasai di bidang IT & Networking</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Skill 1: Crimping Tabel -->
+                <div class="glass-card p-8 rounded-2xl transition duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-sky-500/10 text-sky-400 rounded-xl flex items-center justify-center text-2xl mb-6 border border-sky-500/20">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-100">Crimping Kabel</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Ahli dalam pembuatan kabel jaringan UTP (Straight & Cross) menggunakan konektor RJ-45 sesuai standar T568A/T568B beserta pengujian LAN Tester.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-slate-800 text-sky-400 px-3 py-1 rounded-md border border-slate-700">RJ-45</span>
+                        <span class="text-xs bg-slate-800 text-sky-400 px-3 py-1 rounded-md border border-slate-700">UTP Cable</span>
+                        <span class="text-xs bg-slate-800 text-sky-400 px-3 py-1 rounded-md border border-slate-700">LAN Testing</span>
+                    </div>
+                </div>
+
+                <!-- Skill 2: Konfigurasi Router -->
+                <div class="glass-card p-8 rounded-2xl transition duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center text-2xl mb-6 border border-indigo-500/20">
+                        <i class="fa-solid fa-router"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-100">Konfigurasi Router</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Pengaturan & manajemen perangkat MikroTik/Cisco, konfigurasi IP Address, DHCP, Management Bandwidth, Hotspot Server, dan Routing Dasar.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-slate-800 text-indigo-400 px-3 py-1 rounded-md border border-slate-700">MikroTik</span>
+                        <span class="text-xs bg-slate-800 text-indigo-400 px-3 py-1 rounded-md border border-slate-700">Winbox</span>
+                        <span class="text-xs bg-slate-800 text-indigo-400 px-3 py-1 rounded-md border border-slate-700">DHCP / DNS</span>
+                    </div>
+                </div>
+
+                <!-- Skill 3: Merakit PC -->
+                <div class="glass-card p-8 rounded-2xl transition duration-300 transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-purple-500/10 text-purple-400 rounded-xl flex items-center justify-center text-2xl mb-6 border border-purple-500/20">
+                        <i class="fa-solid fa-desktop"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-100">Merakit PC</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Perakitan komponen hardware komputer dari nol, pengolesan thermal paste, manajemen kabel (cable management), hingga instalasi OS Windows/Linux.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-slate-800 text-purple-400 px-3 py-1 rounded-md border border-slate-700">Hardware</span>
+                        <span class="text-xs bg-slate-800 text-purple-400 px-3 py-1 rounded-md border border-slate-700">Troubleshooting</span>
+                        <span class="text-xs bg-slate-800 text-purple-400 px-3 py-1 rounded-md border border-slate-700">Install OS</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-slate-900/50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-3">Hubungi Saya</h2>
+                <p class="text-slate-400 text-sm md:text-base">Jangan ragu untuk terhubung langsung melalui media sosial atau kontak di bawah ini.</p>
+            </div>
+
+            <!-- Contact & Social Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-aos="fade-up" data-aos-delay="100">
+                
+                <!-- WhatsApp -->
+                <a href="https://wa.me/62895704274228" target="_blank" class="glass-card p-5 rounded-xl flex items-center gap-4 hover:border-emerald-500/50 transition">
+                    <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-lg flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">WhatsApp / Phone</h4>
+                        <p class="text-slate-200 font-medium">0895704274228</p>
+                    </div>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:brahimmm1717@gmail.com" class="glass-card p-5 rounded-xl flex items-center gap-4 hover:border-sky-500/50 transition">
+                    <div class="w-12 h-12 bg-sky-500/10 text-sky-400 rounded-lg flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Email</h4>
+                        <p class="text-slate-200 font-medium truncate">brahimmm1717@gmail.com</p>
+                    </div>
+                </a>
+
+                <!-- TikTok -->
+                <a href="https://www.tiktok.com/@muhammdibrahim50?_r=1&_t=ZS-98DACOUAKXf" target="_blank" class="glass-card p-5 rounded-xl flex items-center gap-4 hover:border-pink-500/50 transition">
+                    <div class="w-12 h-12 bg-pink-500/10 text-pink-400 rounded-lg flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">TikTok</h4>
+                        <p class="text-slate-200 font-medium">@muhammdibrahim50</p>
+                    </div>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com/celanaaboimm" target="_blank" class="glass-card p-5 rounded-xl flex items-center gap-4 hover:border-purple-500/50 transition">
+                    <div class="w-12 h-12 bg-purple-500/10 text-purple-400 rounded-lg flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Instagram</h4>
+                        <p class="text-slate-200 font-medium">@celanaaboimm</p>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Facebook Full Width Card -->
+            <div class="mt-4" data-aos="fade-up" data-aos-delay="200">
+                <a href="https://facebook.com" target="_blank" class="glass-card p-5 rounded-xl flex items-center gap-4 hover:border-blue-500/50 transition w-full">
+                    <div class="w-12 h-12 bg-blue-500/10 text-blue-400 rounded-lg flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-brands fa-facebook"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Facebook</h4>
+                        <p class="text-slate-200 font-medium">M Ibrahim</p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center border-t border-slate-800/60 text-slate-500 text-sm">
+        <p>&copy; 2026 Muhamad Ibrahim. All rights reserved.</p>
+    </footer>
+
+    <!-- AOS Script for Animations -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 800
+        });
+
+        // Load foto dari localStorage saat halaman baru dibuka
+        document.addEventListener("DOMContentLoaded", function() {
+            const savedImage = localStorage.getItem('userProfileImage');
+            if (savedImage) {
+                document.getElementById('profileImage').src = savedImage;
+            }
+        });
+
+        // SCRIPT UNTUK UPLOAD & SIMPAN FOTO SEMENTARA
+        function uploadImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageData = e.target.result;
+                    
+                    // Ganti foto tampilan
+                    document.getElementById('profileImage').src = imageData;
+                    
+                    // Simpan ke localStorage agar tidak hilang saat di-refresh
+                    try {
+                        localStorage.setItem('userProfileImage', imageData);
+                    } catch (err) {
+                        console.warn('Ukuran foto terlalu besar untuk disimpan di LocalStorage');
+                    }
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>
